@@ -1,0 +1,403 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-card: var(--surface-card);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-emerald: var(--emerald);
+  --color-emerald-container: var(--emerald-container);
+  --color-on-emerald-container: var(--on-emerald-container);
+  --color-sage: var(--sage);
+  --color-sage-container: var(--sage-container);
+  --color-amber: var(--amber);
+  --color-amber-dark: var(--amber-dark);
+  --color-amber-container: var(--amber-container);
+  --color-on-amber-container: var(--on-amber-container);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-dark: var(--terracotta-dark);
+  --color-terracotta-container: var(--terracotta-container);
+  --color-on-terracotta-container: var(--on-terracotta-container);
+}
+
+:root {
+  --radius: 0.625rem;
+  --surface: oklch(0.985 0.004 85);
+  --surface-low: oklch(0.958 0.007 85);
+  --surface-card: oklch(1 0 0);
+  --ink: oklch(0.278 0.029 256.8);
+  --ink-muted: oklch(0.483 0.005 128);
+  --outline: oklch(0.655 0.005 100);
+  --outline-variant: oklch(0.91 0.004 85);
+  --emerald: oklch(0.596 0.145 163.2);
+  --emerald-container: oklch(0.952 0.026 163.2);
+  --on-emerald-container: oklch(0.508 0.118 165.6);
+  --sage: oklch(0.735 0.042 152);
+  --sage-container: oklch(0.955 0.02 152);
+  --amber: oklch(0.666 0.179 58.3);
+  --amber-dark: oklch(0.555 0.163 48.9);
+  --amber-container: oklch(0.955 0.032 62);
+  --on-amber-container: oklch(0.47 0.135 50);
+  --terracotta: oklch(0.556 0.145 31.8);
+  --terracotta-dark: oklch(0.39 0.125 31.8);
+  --terracotta-container: oklch(0.952 0.025 31.8);
+  --on-terracotta-container: oklch(0.39 0.125 31.8);
+
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface-card);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--ink);
+  --primary: oklch(0.508 0.118 165.6);
+  --primary-foreground: oklch(0.99 0.002 165);
+  --secondary: var(--surface-low);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-low);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--emerald-container);
+  --accent-foreground: var(--on-emerald-container);
+  --destructive: var(--terracotta);
+  --destructive-foreground: oklch(0.99 0.002 31);
+  --border: var(--outline-variant);
+  --input: var(--outline-variant);
+  --ring: oklch(0.508 0.118 165.6);
+  --chart-1: var(--primary);
+  --chart-2: var(--amber);
+  --chart-3: var(--terracotta);
+  --chart-4: var(--sage);
+  --chart-5: var(--emerald);
+  --sidebar: var(--surface-card);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--emerald-container);
+  --sidebar-accent-foreground: var(--on-emerald-container);
+  --sidebar-border: var(--outline-variant);
+  --sidebar-ring: var(--ring);
+  --shadow-soft: 0 2px 12px oklch(0.278 0.029 256.8 / 8%);
+  --shadow-sheet: 0 -4px 24px oklch(0.278 0.029 256.8 / 10%);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: oklch(0.17 0.012 165);
+  --surface-low: oklch(0.21 0.012 165);
+  --surface-card: oklch(0.23 0.012 165);
+  --ink: oklch(0.96 0.005 85);
+  --ink-muted: oklch(0.74 0.008 128);
+  --outline: oklch(0.55 0.01 128);
+  --outline-variant: oklch(1 0 0 / 12%);
+  --emerald: oklch(0.68 0.145 163.2);
+  --emerald-container: oklch(0.27 0.045 165);
+  --on-emerald-container: oklch(0.86 0.09 163);
+  --sage: oklch(0.56 0.05 152);
+  --sage-container: oklch(0.27 0.03 152);
+  --amber: oklch(0.74 0.165 60);
+  --amber-dark: oklch(0.82 0.14 60);
+  --amber-container: oklch(0.3 0.05 55);
+  --on-amber-container: oklch(0.89 0.09 65);
+  --terracotta: oklch(0.68 0.145 31.8);
+  --terracotta-dark: oklch(0.85 0.1 31.8);
+  --terracotta-container: oklch(0.29 0.055 31.8);
+  --on-terracotta-container: oklch(0.9 0.075 31.8);
+
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface-card);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--ink);
+  --primary: oklch(0.66 0.14 163.2);
+  --primary-foreground: oklch(0.15 0.02 165);
+  --secondary: var(--surface-low);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-low);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--emerald-container);
+  --accent-foreground: var(--on-emerald-container);
+  --destructive: var(--terracotta);
+  --destructive-foreground: oklch(0.98 0.005 31);
+  --border: var(--outline-variant);
+  --input: oklch(1 0 0 / 16%);
+  --ring: var(--primary);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: var(--emerald-container);
+    color: var(--on-emerald-container);
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+@utility font-editorial {
+  font-family: var(--font-display);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-sheet {
+  box-shadow: var(--shadow-sheet);
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0.5;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@utility animate-sheet-in {
+  animation: sheet-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility animate-drawer-in {
+  animation: drawer-in 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@utility animate-pop-in {
+  animation: pop-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* TerraPin map pins & clusters — crisp organic-modern without black focus boxes */
+.terrapin-marker,
+.terrapin-cluster-wrapper {
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.terrapin-marker:focus,
+.terrapin-cluster-wrapper:focus,
+.leaflet-interactive:focus,
+.leaflet-marker-icon:focus {
+  outline: none;
+}
+
+.terrapin-pin {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background-color: var(--pin-color, #c2553a);
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(31, 41, 55, 0.26);
+  transition:
+    transform 160ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 160ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform;
+}
+
+.terrapin-pin svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+}
+
+.terrapin-pin:hover {
+  transform: rotate(-45deg) scale(1.08);
+  box-shadow: 0 5px 14px rgba(31, 41, 55, 0.3);
+}
+
+.terrapin-pin.is-selected {
+  transform: rotate(-45deg) scale(1.18);
+  box-shadow:
+    0 0 0 4px rgba(4, 120, 87, 0.24),
+    0 5px 14px rgba(31, 41, 55, 0.32);
+  z-index: 10;
+}
+
+.terrapin-cluster {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: rgba(4, 120, 87, 0.94);
+  color: #ffffff;
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 3px 10px rgba(31, 41, 55, 0.24);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+
+.terrapin-cluster:hover {
+  background-color: #047857;
+  transform: scale(1.06);
+}
+
+/* Leaflet container overrides */
+.leaflet-container {
+  z-index: 0;
+  font-family: var(--font-sans);
+  background-color: var(--surface-low);
+  outline: none;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 2px 6px;
+  border-radius: 6px 0 0 0;
+  font-size: 10px;
+  color: #5e5f5d;
+}
+
+.leaflet-control-attribution a {
+  color: #047857;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
